@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+</head>
+
+<body class="details-body">
+
+    <div class="details-container">
+
+        <h1 class="details-title">Student Details</h1>
+
+        <div class="card">ID: {{ student.id }}</div>
+        <div class="card">Name: {{ student.name }}</div>
+        <div class="card">Course: {{ student.course }}</div>
+        <div class="card">City: {{ student.city }}</div>
+
+        <a href="{% url 'student' %}" class="back-btn">Back</a>
+
+    </div>
+
+</body>
+</html>

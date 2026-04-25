@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List</title>
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+</head>
+
+<body>
+
+<h1 class="title">All Students</h1>
+
+<div style="text-align:center; margin-bottom:20px;">
+    <a href="{% url 'students_post' %}" class="btn add-btn">+ Add Student</a>
+</div>
+
+<div class="container">
+
+{% for student in students %}
+
+<div class="student-card">  
+
+    <div class="student-info">
+
+        <h2>ID : {{ student.id }}</h2>
+        <h2>Name : {{ student.name }}</h2>
+        <h3>Course : {{ student.course }}</h3>
+
+        <p>City : {{ student.city }}</p>
+
+        <div class="card-buttons">
+            <a href="{% url 'single_list' student.id %}" class="view-btn">View</a>
+            <a href="{% url 'update_student' student.id %}" class="update-btn">Update</a>
+            <a href="{% url 'delete_student' student.id %}" class="delete-btn">Delete</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<br>
+
+<!-- BACK BUTTON -->
+<div style="text-align:center;">
+    <a href="{% url 'welcome' %}" class="back-btn">Back</a>
+</div>
+
+</body>
+</html>

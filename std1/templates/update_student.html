@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Update</title>
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+</head>
+
+<body class="details-body">
+
+    <div class="details-container">
+
+        <h1 class="details-title">Update Student</h1>
+
+        {% if messages %}
+            {% for msg in messages %}
+                <p class="msg">{{ msg }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" class="update-form">
+            {% csrf_token %}
+            
+            {{ update_student }}
+
+            <button type="submit" class="update-btn">Update Student</button>
+        </form>
+
+        <a href="{% url 'student' %}" class="back-btn">⬅ Back</a>
+
+    </div>
+
+</body>
+</html>
